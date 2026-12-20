@@ -151,8 +151,8 @@ const untuk = q.get("untuk") || CONFIG.namaPasangan;
 const dari = q.get("dari") || CONFIG.namaKamu;
 
 const $ = id => document.getElementById(id);
-document.title = "Selamat pagi, " + untuk;
-$("judul").textContent = "Selamat pagi, " + untuk;
+document.title = "Selamat pagi, Panaseaku" + untuk;
+$("judul").textContent = "Selamat pagi, Panaseaku" + untuk;
 $("sub").textContent = "Ada bunga dan lagu kecil untukmu.";
 $("pesan").innerHTML = CONFIG.pesan.map(t => "<p></p>").join("");
 [...$("pesan").children].forEach((p, i) => p.textContent = CONFIG.pesan[i]);
