@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4A1A1F">
+<title>Selamat Pagi, Sayang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cord:#4A1A1F; --cream:#F6E9D2; --blush:#F4B6C0; --plum:#4A1A1F; --rose:#E5557F; --leaf:#4F8A5B; --paper:#FFF8F4;
+  --script:"Dancing Script","Brush Script MT",cursive;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--body);color:var(--cream);background:var(--cord);padding:28px 0 56px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--cord) url("latar.jpg") left top/auto 100% no-repeat}
+@media (min-aspect-ratio:9/16){body::before{background-position:center top}}
+/* isi halaman di tengah layar, di atas panel marun agar mudah dibaca */
+main{width:calc(100% - 32px);max-width:420px;margin:0 auto;padding:26px 22px 30px;text-align:center;background:rgba(74,26,31,.86);border-radius:16px;outline:1.5px dashed rgba(246,233,210,.45);outline-offset:-8px}
+h1{font-family:var(--script);font-size:clamp(2.1rem,9vw,2.8rem);line-height:1.1;color:var(--blush)}
+.sub{margin-top:6px;font-size:1rem}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+
+/* layar pembuka */
+#gate{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#gate svg{width:90px;height:auto}
+#open{background:var(--cream);color:var(--plum);padding:13px 22px;border-radius:999px;font-weight:600;font-size:1rem;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#open:active{transform:scale(.97)}
+
+/* isi */
+#card{display:none}
+#card.on{display:block}
+.bouquet{width:min(80%,280px);margin:8px auto 0;display:block;overflow:visible}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.msg{margin:18px auto 0;max-width:36ch;font-size:1rem;line-height:1.7;text-align:justify;text-align-last:center;hyphens:auto}
+.msg p+p{margin-top:.8em}
+.from{margin-top:14px;font-family:var(--script);font-size:1.7rem;color:var(--blush)}
+
+/* foto + lagu */
+.now{margin:28px auto 0;background:var(--paper);border-radius:10px;padding:14px 14px 16px;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(-1.5deg);outline:1.5px dashed #C9A9A0;outline-offset:-7px;color:var(--plum)}
+.photo{aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#F8B6CB,#FFD9A8);display:grid;place-items:center;font-size:3rem}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.song{margin-top:14px;text-align:left}
+.song b{display:block;font-size:1.05rem}
+.song span{font-size:.9rem;opacity:.75}
+.ctl{margin-top:12px;display:flex;align-items:center;gap:12px}
+#play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--plum);color:#fff;font-size:1.1rem;display:grid;place-items:center}
+#seek{flex:1;accent-color:var(--rose);min-width:0}
+.time{font-size:.8rem;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.sway{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- bunga reusable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f" viewBox="-30 -30 60 60">
+    <g fill="currentColor">
+      <ellipse cx="0" cy="-15" rx="9" ry="14"/>
+      <ellipse cx="0" cy="-15" rx="9" ry="14" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-15" rx="9" ry="14" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-15" rx="9" ry="14" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-15" rx="9" ry="14" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-15" rx="9" ry="14" transform="rotate(300)"/>
+    </g>
+    <circle r="7" fill="#FFC85C"/>
+  </symbol>
+</svg>
+
+<!-- layar pembuka (dibutuhkan agar musik boleh diputar) -->
+<section id="gate">
+  <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#f" width="60" height="60" style="color:#E5557F"/></svg>
+  <h1 id="gateTitle">Ada yang menunggumu</h1>
+  <button id="open" type="button">Buka ucapan pagi ini</button>
+</section>
+
+<section id="card">
+  <h1 id="judul">Selamat pagi</h1>
+  <p class="sub" id="sub"></p>
+
+  <svg class="bouquet" viewBox="0 0 300 340" role="img" aria-label="Buket bunga">
+    <g class="sway">
+      <g fill="none" stroke="#4F8A5B" stroke-width="4" stroke-linecap="round">
+        <path d="M150 300 C150 220 150 140 150 80"/>
+        <path d="M150 300 C130 230 100 170 82 128"/>
+        <path d="M150 300 C170 230 200 170 218 128"/>
+        <path d="M150 300 C140 260 125 220 115 182"/>
+        <path d="M150 300 C160 260 175 220 185 182"/>
+      </g>
+      <g fill="#4F8A5B">
+        <ellipse cx="108" cy="215" rx="9" ry="22" transform="rotate(-55 108 215)"/>
+        <ellipse cx="192" cy="215" rx="9" ry="22" transform="rotate(55 192 215)"/>
+        <ellipse cx="60" cy="170" rx="8" ry="20" transform="rotate(-70 60 170)"/>
+        <ellipse cx="240" cy="170" rx="8" ry="20" transform="rotate(70 240 170)"/>
+      </g>
+      <use href="#f" x="100" y="25" width="100" height="100" style="color:#E5557F"/>
+      <use href="#f" x="38" y="83" width="84" height="84" style="color:#FF9E80"/>
+      <use href="#f" x="178" y="83" width="84" height="84" style="color:#B79CED"/>
+      <use href="#f" x="77" y="142" width="76" height="76" style="color:#F7A8C4"/>
+      <use href="#f" x="147" y="142" width="76" height="76" style="color:#FFF3F6"/>
+      <!-- kertas pembungkus -->
+      <path d="M52 205 L248 205 L172 332 L128 332 Z" fill="#FFF8F4" stroke="#F1D3DC" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M52 205 L150 250 L248 205" fill="#F8C9D8" opacity=".85"/>
+      <path d="M133 292 L167 292 L172 318 L128 318 Z" fill="#E5557F"/>
+    </g>
+  </svg>
+
+  <div class="msg" id="pesan"></div>
+  <p class="from" id="dari"></p>
+
+  <div class="now">
+    <div class="photo" id="photoBox"><img id="foto" alt="Foto kita"></div>
+    <div class="song"><b id="judulLagu"></b><span id="artis"></span></div>
+    <div class="ctl">
+      <button id="play" type="button" aria-label="Putar atau jeda lagu">❚❚</button>
+      <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu">
+      <span class="time" id="time">0:00</span>
+    </div>
+  </div>
+</main>
+
+<audio id="audio" preload="auto" loop></audio>
+
+<script>
+/* ====== UBAH BAGIAN INI ====== */
+const CONFIG = {
+  namaPasangan: "Sayang",           // nama panggilan pasanganmu
+  namaKamu: "Aku",                  // namamu
+  pesan: [
+    "Semoga pagi ini pelan-pelan baik padamu: kopi yang hangat, langit yang cerah, dan hari yang terasa ringan.",
+    "Kalau ada satu hal yang kupilih untuk kuingat pertama kali setiap bangun, itu kamu.",
+    "Semangat ya hari ini. Aku selalu ada di sisimu."
+  ],
+  lagu: "lagu.mp3",                 // nama file lagu di folder yang sama
+  judulLagu: "Judul Lagu Kita",
+  artis: "Nama Artis",
+  foto: "foto.jpg"                  // nama file foto di folder yang sama
+};
+/* ============================== */
+
+// Opsi: ganti nama lewat link, mis. index.html?untuk=Dina&dari=Raka
+const q = new URLSearchParams(location.search);
+const untuk = q.get("untuk") || CONFIG.namaPasangan;
+const dari = q.get("dari") || CONFIG.namaKamu;
+
+const $ = id => document.getElementById(id);
+document.title = "Selamat pagi, " + untuk;
+$("judul").textContent = "Selamat pagi, " + untuk;
+$("sub").textContent = "Ada bunga dan lagu kecil untukmu.";
+$("pesan").innerHTML = CONFIG.pesan.map(t => "<p></p>").join("");
+[...$("pesan").children].forEach((p, i) => p.textContent = CONFIG.pesan[i]);
+$("dari").textContent = "Dari " + dari;
+$("judulLagu").textContent = CONFIG.judulLagu;
+$("artis").textContent = CONFIG.artis;
+
+// foto, dengan cadangan jika file tidak ditemukan
+const img = $("foto");
+img.onerror = () => { $("photoBox").textContent = "🌸"; };
+img.src = CONFIG.foto;
+
+// lagu
+const audio = $("audio"), play = $("play"), seek = $("seek"), time = $("time");
+audio.src = CONFIG.lagu;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+
+$("open").addEventListener("click", () => {
+  $("gate").style.display = "none";
+  $("card").classList.add("on");
+  audio.play().catch(() => { play.textContent = "▶"; });
+});
+
+play.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+audio.addEventListener("play", () => play.textContent = "❚❚");
+audio.addEventListener("pause", () => play.textContent = "▶");
+audio.addEventListener("timeupdate", () => {
+  if (audio.duration) seek.value = (audio.currentTime / audio.duration) * 100;
+  time.textContent = fmt(audio.currentTime);
+});
+seek.addEventListener("input", () => {
+  if (audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
+});
+</script>
+</body>
+</html>
